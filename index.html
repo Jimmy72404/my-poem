@@ -126,7 +126,10 @@
       </div>
     </div>
 
-    <button onclick="divineByWords()">開始起卦查籤</button>
+    <div style="display: flex; gap: 10px; margin-top: 10px;">
+      <button onclick="divineByWords()" style="flex: 2;">開始起卦查籤</button>
+      <button onclick="resetForm()" style="flex: 1; background-color: #7f8c8d;">清空重測</button>
+    </div>
 
     <div id="resultCard" class="result-card">
       <div id="calcInfo" class="calc-info"></div>
@@ -209,7 +212,9 @@
       "顧":21,"孟":8,"賀":12,"倪":10,"莫":13,"湯":13,"尹":4,"黎":15,"易":8,"常":11,
       "武":8,"喬":12,"賀":12,"賴":16,"文":4,"龐":19,"樊":15,"蘭":23,"殷":10,"陶":16,
       "翟":14,"安":6,"倪":10,"嚴":20,"牛":4,"溫":14,"蘆":22,"季":8,"俞":9,"章":11,
-      "魯":15,"葛":15,"伍":6,"申":5,"尤":4,"畢":11,"聶":18,"叢":18,"焦":12
+      "魯":15,"葛":15,"伍":6,"申":5,"尤":4,"畢":11,"聶":18,"叢":18,"焦":12,,"濟":18,
+      "猜":11,"碗":13,"得":11
+
 
         };
 
@@ -650,6 +655,16 @@
       document.getElementById("poemNum").innerText = `第 ${formattedNum} 籤`;
       document.getElementById("poemContent").innerText = poems384[finalNum] || `（尚未填入第 ${formattedNum} 籤文字）`;
       document.getElementById("resultCard").style.display = "block";
+    }
+        function resetForm() {
+      document.getElementById("w1").value = "";
+      document.getElementById("w2").value = "";
+      document.getElementById("w3").value = "";
+      document.getElementById("s1").value = "";
+      document.getElementById("s2").value = "";
+      document.getElementById("s3").value = "";
+      document.getElementById("resultCard").style.display = "none";
+      document.getElementById("w1").focus();
     }
   </script>
 
