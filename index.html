@@ -195,8 +195,8 @@
       "類":18,"願":18,"騎":18,"騙":18,"鬆":18,"鎮":18,"鏡":18,"關":18,"禮":18,"轉":18,
       "醫":18,"麗":19,"羅":19,"藥":19,"蘇":19,"警":19,"議":19,"證":19,"識":19,"贈":19,
       "贊":19,"邊":19,"鵬":19,"寶":20,"覺":20,"釋":20,"鐘":20,"露":20,"黨":20,"嚴":20,
-      "競":20,"籌":20,"籃":20,"繼":20,"耀":20,"譽":20,"騰":20,"魔":20,"麵":20
-     ,"陽":12,
+      "競":20,"籌":20,"籃":20,"繼":20,"耀":20,"譽":20,"騰":20,"魔":20,"麵":20,"陽":12,
+     
         };
 
 
@@ -596,8 +596,8 @@
       }
     }
 
+      // 清代《太極生生神數》刻本原法：九筆以內照算，超過10取個位，整十算0
     function convertStroke(strokeCount) {
-      if (strokeCount % 10 === 0) return 1;
       return strokeCount % 10;
     }
 
@@ -619,7 +619,7 @@
       const d3 = convertStroke(s3);
 
       const combinedNum = d1 * 100 + d2 * 10 + d3;
-      let finalNum = combinedNum;
+      let finalNum = combinedNum === 0 ? 384 : combinedNum;
 
       while (finalNum > 384) {
         finalNum -= 384;
@@ -629,15 +629,16 @@
 
       document.getElementById("calcInfo").innerHTML = `
         筆劃計算：<strong>${w1}(${s1}劃)</strong>、<strong>${w2}(${s2}劃)</strong>、<strong>${w3}(${s3}劃)</strong><br>
-        尾數取數：${d1}、${d2}、${d3} → 組合為 <strong>${combinedNum}</strong><br>
-        最終籤號：${combinedNum > 384 ? `${combinedNum} 減去 384` : `未超過 384`} → 得第 <strong>${formattedNum}</strong> 籤
+        刻本取數：${d1}、${d2}、${d3} → 組合為 <strong>${String(combinedNum).padStart(3, '0')}</strong><br>
+        最終籤號：${combinedNum === 0 ? "三數皆零作 384" : (combinedNum > 384 ? `${combinedNum} 減去 384` : "未超過 384")} → 得第 <strong>${formattedNum}</strong> 籤
       `;
 
       document.getElementById("poemNum").innerText = `第 ${formattedNum} 籤`;
-      document.getElementById("poemContent").innerText = poems384[finalNum] || `（尚未填入第 ${formattedNum} 籤文字，之後補進 poems384 即可顯示）`;
+      document.getElementById("poemContent").innerText = poems384[finalNum] || `（尚未填入第 ${formattedNum} 籤文字）`;
       document.getElementById("resultCard").style.display = "block";
     }
   </script>
+
 
 </body>
 </html>
