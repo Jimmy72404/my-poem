@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
+  <meta name="robots" content="noindex, nofollow">
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>太極生生神數 - 三字報字起卦</title>
@@ -104,6 +105,40 @@
   </style>
 </head>
 <body>
+  <!-- 簡易全站密碼鎖開始 -->
+<div id="auth-overlay" style="position:fixed; top:0; left:0; width:100%; height:100%; background:#f5f0e6; z-index:999999; display:flex; flex-direction:column; justify-content:center; align-items:center; font-family:sans-serif;">
+  <div style="background:white; padding:30px; border-radius:12px; box-shadow:0 4px 12px rgba(0,0,0,0.1); text-align:center; width:80%; max-width:320px;">
+    <h3 style="margin-top:0; color:#333;">🔒 私人網頁</h3>
+    <p style="color:#666; font-size:14px;">請輸入通行密碼以繼續</p>
+    <input type="password" id="site-pwd" placeholder="輸入密碼" style="width:100%; padding:10px; margin:10px 0; border:1px solid #ccc; border-radius:6px; box-sizing:border-box; font-size:16px; text-align:center;">
+    <button onclick="checkSitePwd()" style="width:100%; padding:10px; background:#8b261d; color:white; border:none; border-radius:6px; font-size:16px; cursor:pointer;">確認進入</button>
+    <p id="pwd-err" style="color:red; font-size:13px; display:none; margin-top:10px;">密碼錯誤，請再試一次</p>
+  </div>
+</div>
+
+<script>
+  const MY_PASSWORD = "3888"; 
+
+  if (sessionStorage.getItem("unlocked") === "true") {
+    document.getElementById("auth-overlay").style.display = "none";
+  }
+
+  function checkSitePwd() {
+    const input = document.getElementById("site-pwd").value;
+    if (input === MY_PASSWORD) {
+      document.getElementById("auth-overlay").style.display = "none";
+      sessionStorage.setItem("unlocked", "true");
+    } else {
+      document.getElementById("pwd-err").style.display = "block";
+    }
+  }
+
+  document.getElementById("site-pwd").addEventListener("keypress", function(e) {
+    if (e.key === "Enter") checkSitePwd();
+  });
+</script>
+<!-- 簡易全站密碼鎖結束 -->
+
 
   <div class="container">
     <h1>☯ 太極生生神數（報字法）</h1>
